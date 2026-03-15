@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Register</title>
+
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body{
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #000;
+        overflow: hidden;
+    }
+
+    /* Animated Background */
+    body::before{
+        content: "";
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, #ff4b1f, #1fddff, #6a11cb, #2575fc);
+        animation: bgMove 10s infinite alternate;
+        z-index: -1;
+        filter: blur(90px);
+    }
+
+    @keyframes bgMove{
+        0%{transform: translate(-20%, -20%);}
+        100%{transform: translate(20%, 20%);}
+    }
+
+    /* Card */
+    .box{
+        width: 380px;
+        padding: 35px;
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        position: relative;
+        border: 3px solid transparent;
+        background-clip: padding-box;
+    }
+
+    /* Animated Border */
+    .box::after{
+        content: "";
+        position: absolute;
+        inset: -3px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #ff7eb3, #65d4ff, #7f5cff);
+        z-index: -1;
+        animation: borderMove 4s linear infinite;
+        background-size: 300%;
+    }
+
+    @keyframes borderMove{
+        0%{background-position: 0%;}
+        100%{background-position: 100%;}
+    }
+
+    h2{
+        text-align: center;
+        color: #fff;
+        margin-bottom: 20px;
+    }
+
+    .tabs{
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .tabs button{
+        background: transparent;
+        border: none;
+        color: #ddd;
+        font-size: 16px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    .tabs button.active{
+        color: #fff;
+        border-bottom: 2px solid #fff;
+    }
+
+    .input-box{
+        margin-bottom: 15px;
+    }
+
+    .input-box input{
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 15px;
+        background: rgba(255,255,255,0.2);
+        color: white;
+    }
+
+    .btn{
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background: #ffffff;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    .switch-text{
+        text-align: center;
+        margin-top: 10px;
+        color: #fff;
+        cursor: pointer;
+    }
+
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+    <div class="tabs">
+        <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+        <button id="registerTab" onclick="showRegister()">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm">
+        <h2>Login</h2>
+
+        <div class="input-box">
+            <input type="text" placeholder="Username">
+        </div>
+
+        <div class="input-box">
+            <input type="password" placeholder="Password">
+        </div>
+
+        <button class="btn">Login</button>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" style="display:none;">
+        <h2>Register</h2>
+
+        <div class="input-box">
+            <input type="text" placeholder="Username">
+        </div>
+
+        <div class="input-box">
+            <input type="email" placeholder="Email">
+        </div>
+
+        <div class="input-box">
+            <input type="password" placeholder="Password">
+        </div>
+
+        <div class="input-box">
+            <input type="password" placeholder="Confirm Password">
+        </div>
+
+        <button class="btn">Register</button>
+    </div>
+
+</div>
+
+<script>
+    function showLogin(){
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("registerForm").style.display = "none";
+
+        document.getElementById("loginTab").classList.add("active");
+        document.getElementById("registerTab").classList.remove("active");
+    }
+
+    function showRegister(){
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("registerForm").style.display = "block";
+
+        document.getElementById("loginTab").classList.remove("active");
+        document.getElementById("registerTab").classList.add("active");
+    }
+</script>
+
+</body>
+</html>
